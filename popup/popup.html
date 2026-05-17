@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 380px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+      background: #1a1a2e;
+      color: #e0e0e0;
+    }
+    .header {
+      background: linear-gradient(135deg, #4285f4 0%, #6200ea 100%);
+      padding: 14px 18px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .header span { font-size: 12px; font-weight: 400; opacity: 0.8; display: block; margin-top: 2px; }
+    .config { padding: 14px 18px; }
+    .field { margin-bottom: 10px; }
+    .field label {
+      display: block; font-size: 11px; color: #999; margin-bottom: 3px;
+    }
+    .field input {
+      width: 100%; padding: 8px 10px; background: #16213e;
+      border: 1px solid #333d58; border-radius: 6px; color: #e0e0e0;
+      font-size: 13px; outline: none;
+    }
+    .field input:focus { border-color: #4285f4; }
+    .field .hint { font-size: 10px; color: #666; margin-top: 2px; }
+    .actions { padding: 0 18px 14px; display: flex; gap: 8px; }
+    button {
+      flex: 1; padding: 10px 0; border: none; border-radius: 6px;
+      font-size: 13px; font-weight: 500; cursor: pointer;
+    }
+    .btn-save     { background: #555; color: #e0e0e0; }
+    .btn-save:hover { background: #666; }
+    .btn-translate { background: #4285f4; color: white; }
+    .btn-translate:hover { background: #5396f5; }
+    .btn-translate:disabled { background: #555; color: #999; cursor: not-allowed; }
+    .btn-restore { background: #555; color: #e0e0e0; }
+    .btn-restore:hover { background: #666; }
+    .status {
+      padding: 0 18px 14px; font-size: 12px; color: #888;
+      text-align: center; min-height: 18px;
+    }
+    .status.error { color: #f44; }
+    .status.ok { color: #4f9; }
+    .row { display: flex; gap: 8px; }
+    .row .field { flex: 1; }
+  </style>
+</head>
+<body>
+<div class="header">
+  Local LLM Translator
+  <span>用你的本地大模型翻译网页</span>
+</div>
+<div class="config">
+  <div class="field">
+    <label for="apiEndpoint">API 地址</label>
+    <input type="text" id="apiEndpoint" placeholder="http://192.168.3.200:8000">
+    <div class="hint">你的 Anthropic Messages API 服务地址</div>
+  </div>
+  <div class="field">
+    <label for="apiKey">API Key</label>
+    <input type="password" id="apiKey" placeholder="hao123">
+  </div>
+  <div class="field">
+    <label for="apiFormat">API 格式</label>
+    <select id="apiFormat" style="width:100%;padding:8px 10px;background:#16213e;border:1px solid #333d58;border-radius:6px;color:#e0e0e0;font-size:13px;outline:none;">
+      <option value="openai">OpenAI (/v1/chat/completions)</option>
+      <option value="anthropic">Anthropic (/v1/messages)</option>
+    </select>
+  </div>
+  <div class="field">
+    <label for="model">模型名称</label>
+    <input type="text" id="model" placeholder="Huihui-Qwen3.5-35B-A3B-abliterated-mxfp4">
+  </div>
+  <div class="row">
+    <div class="field">
+      <label for="targetLang">目标语言</label>
+      <input type="text" id="targetLang" placeholder="中文">
+    </div>
+    <div class="field">
+      <label for="sourceLang">源语言</label>
+      <input type="text" id="sourceLang" placeholder="English">
+    </div>
+  </div>
+  <div class="field">
+    <label for="batchSize">批次大小</label>
+    <input type="number" id="batchSize" min="1" max="30" value="10">
+    <div class="hint">每次发送给模型翻译的文本条数，值越大翻译越快</div>
+  </div>
+</div>
+
+<div class="actions">
+  <button class="btn-save" id="btnSave">保存配置</button>
+</div>
+<div class="actions">
+  <button class="btn-translate" id="btnTranslate">翻译当前页面</button>
+  <button class="btn-restore" id="btnRestore">恢复原文</button>
+</div>
+<div class="status" id="status"></div>
+
+<script src="popup.js"></script>
+</body>
+</html>
